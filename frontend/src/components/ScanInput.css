@@ -1,0 +1,71 @@
+.scanInput {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 5px 5px 5px 14px;
+  gap: 8px;
+  transition: border-color 0.15s;
+  box-shadow: var(--shadow-card);
+}
+
+.scanInput:focus-within {
+  border-color: var(--ink-2);
+}
+
+/* Just a > prompt, plain text — no color theatrics */
+.scanInput__prompt {
+  font-family: var(--mono);
+  color: var(--ink-3);
+  font-size: 14px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.scanInput__field {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13.5px;
+  padding: 12px 0;
+  min-width: 0;
+}
+
+.scanInput__field::placeholder {
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+.scanInput__field:focus { outline: none; }
+
+/* Orange button — the developer's intentional choice */
+.scanInput__btn {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 10px 20px;
+  border-radius: var(--r-xs);  /* deliberately less rounded than the wrapper */
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+.scanInput__btn:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.scanInput__btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.scanInput__btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

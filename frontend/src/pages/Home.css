@@ -1,0 +1,160 @@
+.home { min-height: calc(100vh - 56px - 52px); }
+
+/* ── Hero ── */
+.home__hero {
+  padding: 64px 22px 52px;
+}
+
+/* Thin accent rule above the eyebrow — unusual touch */
+.home__rule {
+  width: 32px;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: 20px;
+  border-radius: 1px;
+}
+
+/* No gradient blob, no animated dots — just text */
+.home__eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  margin-bottom: 20px;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* A small live-ish indicator dot */
+.home__eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px var(--green-dim);
+}
+
+.home__title {
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0 0 18px;
+  /* Deliberately not constrained — lets it breathe on wide screens */
+  max-width: 22ch;
+}
+
+/* Orange underline on accent, not orange text — more considered */
+.home__titleAccent {
+  color: var(--ink);
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 1px;
+}
+
+.home__sub {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  max-width: 55ch;
+  margin: 0 0 32px;
+  font-weight: 400;
+}
+
+.home__hint {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-top: 14px;
+}
+
+.home__hintLink {
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border);
+}
+
+.home__hintLink:hover {
+  text-decoration-color: var(--accent);
+  color: var(--accent);
+}
+
+.home__error {
+  margin-top: 16px;
+  border-left: 3px solid var(--red);
+  background: var(--red-dim);
+  color: var(--red);
+  padding: 11px 14px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 13.5px;
+  animation: slideUp 0.2s ease;
+}
+
+/* ── How section ── */
+.home__how {
+  border-top: 1px solid var(--border-faint);
+  padding: 56px 22px 72px;
+  background: var(--surface);
+}
+
+/* Section label — developer-style, not marketing-style */
+.home__howLabel {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 8px;
+}
+
+.home__howTitle {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 36px;
+}
+
+.home__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1px; /* gap via grid dividers, not padding */
+  border: 1px solid var(--border-faint);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--border-faint); /* shows through gaps */
+}
+
+.home__step {
+  background: var(--surface);
+  padding: 24px 22px;
+}
+
+.home__stepNum {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.home__step h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.home__step p {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin: 0;
+}

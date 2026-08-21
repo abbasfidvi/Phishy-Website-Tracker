@@ -1,0 +1,46 @@
+.footer {
+  border-top: 1px solid var(--border-faint);
+  background: var(--surface);
+  height: 52px;
+  display: flex;
+  align-items: center;
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.footer__left {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+/* Tech stack in the center — not flashy, just informative */
+.footer__stack {
+  /* Hide on small screens */
+  display: none;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 640px) {
+  .footer__stack { display: block; }
+}
+
+.footer__gh {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.12s;
+}
+
+.footer__gh:hover {
+  color: var(--accent);
+  text-decoration: none;
+}

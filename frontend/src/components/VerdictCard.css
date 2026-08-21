@@ -1,0 +1,153 @@
+.verdict {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 24px;
+  margin-top: 24px;
+  animation: slideUp 0.3s ease;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+/* Left accent border — editorial style, not a hero gradient */
+.verdict--danger {
+  border-left: 4px solid var(--red);
+}
+
+.verdict--safe {
+  border-left: 4px solid var(--green);
+}
+
+/* No scanline animation — was too "hacker movie" */
+.verdict__scanline { display: none; }
+
+.verdict__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.verdict__label {
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--r-xs);
+}
+
+.verdict--danger .verdict__label {
+  color: var(--red);
+  background: var(--red-dim);
+}
+
+.verdict--safe .verdict__label {
+  color: var(--green);
+  background: var(--green-dim);
+}
+
+.verdict__code {
+  color: var(--ink-3);
+  font-size: 10px;
+}
+
+/* URL shown exactly like a terminal line */
+.verdict__url {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border-faint);
+  border-radius: var(--r-sm);
+  padding: 9px 12px;
+  word-break: break-all;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+.verdict__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 14px;
+}
+
+.verdict__verdictWord {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: capitalize;
+}
+
+.verdict--danger .verdict__verdictWord { color: var(--red); }
+.verdict--safe  .verdict__verdictWord { color: var(--green); }
+
+.verdict__confidence {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.verdict__confidenceNum {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.verdict__confidenceLabel {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 3px;
+}
+
+.verdict__gauge {
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.verdict__gaugeFill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.verdict--danger .verdict__gaugeFill { background: var(--red); }
+.verdict--safe  .verdict__gaugeFill { background: var(--green); }
+
+.verdict__probs {
+  display: flex;
+  gap: 18px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-faint);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.verdict__prob {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.verdict__probDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.verdict__probDot--safe   { background: var(--green); }
+.verdict__probDot--danger { background: var(--red); }
